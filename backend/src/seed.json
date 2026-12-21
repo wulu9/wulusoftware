@@ -1,0 +1,32 @@
+[
+ {
+  "category": "Software",
+  "title": "Por que um sistema à medida costuma ser melhor do que uma folha de cálculo",
+  "summary": "Quando a folha de cálculo deixa de acompanhar o negócio, é hora de olhar para um sistema próprio.",
+  "body": "Uma folha de cálculo é um bom ponto de partida: é rápida, flexível e todos sabem usá-la. O problema aparece quando o negócio cresce. Várias pessoas editam o mesmo ficheiro, os dados ficam duplicados, ninguém sabe qual é a versão certa e um erro numa fórmula passa despercebido durante meses.\n\nUm sistema à medida resolve isto porque nasce do seu processo: cada utilizador vê apenas o que precisa, as regras ficam dentro do programa (por exemplo, não vender sem stock) e os relatórios saem sem trabalho manual.\n\nNão precisa de começar por tudo. O mais sensato é escolher a tarefa que mais tempo consome, automatizá-la primeiro e ir acrescentando módulos depois."
+ },
+ {
+  "category": "Software",
+  "title": "Aplicações que funcionam sem internet: quando fazem sentido",
+  "summary": "Em locais com ligação instável, guardar os dados no próprio computador evita paragens.",
+  "body": "Nem todos os negócios podem depender de uma ligação estável. Uma loja, uma escola ou uma farmácia não pode parar de vender porque a internet falhou.\n\nNuma aplicação que funciona localmente, os dados ficam numa base de dados no próprio computador. O trabalho continua normalmente e, quando houver ligação, é possível fazer cópias de segurança ou sincronizar com outros pontos.\n\nA contrapartida é que as cópias de segurança deixam de ser opcionais: devem ser automáticas e guardadas fora do computador principal."
+ },
+ {
+  "category": "Websites",
+  "title": "O que deve ter o website de uma pequena empresa",
+  "summary": "Cinco elementos simples que fazem a diferença entre um website esquecido e um que traz clientes.",
+  "body": "Diga logo o que faz e para quem. Quem chega ao seu website decide em poucos segundos se está no sítio certo.\n\nMostre os contactos sem esforço: telefone, e-mail e um formulário curto. Tudo o que obrigue o visitante a procurar faz perder pedidos.\n\nGaranta que funciona bem no telemóvel, porque é aí que a maioria das pessoas vai abri-lo. Use um certificado SSL para o endereço aparecer como seguro.\n\nMostre trabalho real: projectos, fotografias, casos concretos. E mantenha a informação actualizada, porque um website desactualizado transmite descuido."
+ },
+ {
+  "category": "Segurança",
+  "title": "Cinco hábitos que protegem o seu negócio digital",
+  "summary": "Quase todos os incidentes evitáveis começam por falhas simples.",
+  "body": "Use palavras-passe diferentes para cada serviço e guarde-as num gestor de palavras-passe. Active a verificação em dois passos nas contas de e-mail e de hospedagem.\n\nFaça cópias de segurança regulares e teste ocasionalmente se consegue restaurá-las. Uma cópia que nunca foi testada pode não funcionar quando for preciso.\n\nMantenha o sistema e os programas actualizados e dê a cada utilizador apenas as permissões de que precisa."
+ },
+ {
+  "category": "Negócios",
+  "title": "Como preparar um pedido de orçamento de software",
+  "summary": "Quanto mais claro for o problema, mais rápida e precisa é a proposta.",
+  "body": "Descreva o problema antes da solução: o que hoje é lento, manual ou se perde? Quem vai usar o sistema e quantas pessoas são?\n\nListe as três funcionalidades sem as quais o sistema não serve e deixe o resto para uma segunda fase. Isto reduz o prazo e permite começar a usar mais cedo.\n\nDiga se precisa de funcionar sem internet, se já tem dados em ficheiros e se quer uma aplicação de computador, telemóvel ou website. Com isto, a proposta chega com prazo e custo claros."
+ }
+]

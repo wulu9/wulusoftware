@@ -1,0 +1,26 @@
+/* LISTA DE NOTÍCIAS */
+.nav{background:rgba(1,22,45,.9);border-bottom-color:var(--line-dark)}
+
+
+.nh{padding:150px 0 3rem;border-bottom:1px solid var(--line-dark)}
+.nh h1{font-family:var(--font-head);font-weight:800;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.06;letter-spacing:-.025em;max-width:18ch}
+.nh p{color:var(--steel);max-width:56ch;margin-top:1.2rem}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:2.5rem 0 2rem}
+.chip{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;padding:.6rem 1.1rem;border:1px solid var(--line-dark);background:transparent;color:var(--steel);min-height:44px}
+.chip[aria-pressed=true]{background:var(--signal);border-color:var(--signal);color:#01162D}
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;padding-bottom:6rem}
+.post{border:1px solid var(--line-dark);background:var(--graphite);padding:2rem;display:flex;flex-direction:column;gap:.8rem}
+.post.feat{grid-column:1/-1;background:linear-gradient(120deg,var(--deep-blue),var(--graphite))}
+.post .meta{font-family:var(--font-mono);font-size:.75rem;color:var(--signal-light)}
+.post h2{font-family:var(--font-head);font-weight:800;font-size:1.35rem;line-height:1.2;letter-spacing:-.01em}
+.post.feat h2{font-size:clamp(1.6rem,3vw,2.3rem);max-width:24ch}
+.post .sum{color:var(--steel);max-width:62ch}
+.post details summary{cursor:pointer;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;color:var(--signal-light);padding:.5rem 0;list-style:none;min-height:44px;display:flex;align-items:center}
+.post details[open] summary{margin-bottom:.4rem}
+.post details p{color:var(--studio);opacity:.88;margin-bottom:.9rem;max-width:64ch;font-size:.96rem}
+.post[hidden]{display:none}
+@media (max-width:820px){.posts{grid-template-columns:1fr}.post{padding:1.5rem}.nh{padding-top:120px}}
+.post .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line-dark);background:var(--night)}
+.post.feat .cover{aspect-ratio:21/9}
+.post .more{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;color:var(--signal-light);min-height:44px;display:inline-flex;align-items:center}
+.post .more:hover{color:var(--studio)}

@@ -1,0 +1,17 @@
+:root{
+  /* Espaçamento */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+  --space-7:48px;--space-8:64px;--space-9:80px;--space-10:112px;--space-11:144px;
+  /* Contentores */
+  --container-width:1240px;--container-padding:clamp(20px,5vw,72px);
+  /* Raios e sombras */
+  --radius-sm:8px;--radius-md:12px;--radius-lg:18px;--radius-xl:24px;--radius-pill:999px;
+  --shadow-soft:0 8px 30px rgba(1,22,45,.06);--shadow-card:0 16px 40px rgba(1,22,45,.09);--shadow-dark:0 18px 50px rgba(0,0,0,.22);
+  /* Camadas (z-index) */
+  --z-base:1;--z-content:10;--z-floating:30;--z-header:50;--z-dropdown:60;--z-overlay:80;--z-modal:100;--z-skip:120;
+  /* Escala tipográfica */
+  --font-xs:clamp(.72rem,.7vw,.8rem);--font-sm:clamp(.82rem,.8vw,.92rem);--font-base:clamp(.95rem,.9vw,1.05rem);--font-lg:clamp(1.1rem,1.3vw,1.3rem);
+  --font-h3:clamp(1.5rem,2.2vw,2rem);--font-h2:clamp(2rem,3.8vw,3.4rem);--font-h1:clamp(2.6rem,5.2vw,4.6rem);
+  /* Duração de movimento */
+  --dur-fast:200ms;--dur-base:350ms;--dur-slow:500ms;
+}

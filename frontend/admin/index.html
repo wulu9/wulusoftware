@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel — Wulu Software</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="slow hidden" id="slow" role="status">O servidor está a demorar a responder…</div>
+
+<div class="login" id="login">
+  <form class="box" id="loginForm" autocomplete="on">
+    <h1>Painel <span style="color:var(--gold)">Wulu</span></h1>
+    <p class="sub">Entre para gerir publicações e serviços.</p>
+    <label for="lu">Utilizador</label><input id="lu" name="username" autocomplete="username" required>
+    <label for="lp">Palavra-passe</label><input id="lp" name="password" type="password" autocomplete="current-password" required>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn" style="width:100%;margin-top:.6rem">Entrar</button>
+  </form>
+</div>
+
+<div class="app hidden" id="app">
+  <header>
+    <div class="brand">WULU <em>SOFTWARE</em> · painel</div>
+    <div style="display:flex;gap:.5rem">
+      <a class="btn ghost sm" href="/noticias.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Ver site</a>
+      <button class="btn ghost sm" id="logout">Sair</button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="quotes">Orçamentos <span class="badge hidden" id="qBadge">0</span></button>
+    <button role="tab" aria-selected="false" data-tab="posts">Publicações</button>
+    <button role="tab" aria-selected="false" data-tab="services">Serviços e preços</button>
+    <button role="tab" aria-selected="false" data-tab="account">Conta</button>
+  </nav>
+  <main>
+    <section id="tab-quotes">
+      <div class="bar"><h2>Pedidos de orçamento</h2><button class="btn ghost sm" id="reloadQuotes">Actualizar</button></div>
+      <div class="list" id="quoteList"></div>
+    </section>
+    <section id="tab-posts" class="hidden">
+      <div class="bar"><h2>Publicações</h2><button class="btn" id="newPost">Nova publicação</button></div>
+      <div class="list" id="postList"></div>
+    </section>
+    <section id="tab-services" class="hidden">
+      <div class="bar"><h2>Serviços e preços</h2><button class="btn" id="newSvc">Novo serviço</button></div>
+      <div class="list" id="svcList"></div>
+    </section>
+    <section id="tab-account" class="hidden">
+      <div class="bar"><h2>Conta</h2></div>
+      <form class="box" id="pwForm" style="max-width:420px">
+        <label for="pc">Palavra-passe actual</label><input id="pc" type="password" autocomplete="current-password" required>
+        <label for="pn">Nova palavra-passe (mínimo 8 caracteres)</label><input id="pn" type="password" autocomplete="new-password" minlength="8" required>
+        <div class="err" id="pwErr" role="alert"></div>
+        <button class="btn" style="margin-top:.6rem">Guardar nova palavra-passe</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<dialog id="postDlg">
+  <form id="postForm">
+    <h3 id="postTitleH">Nova publicação</h3>
+    <div class="grid2">
+      <div><label for="pType">Tipo</label>
+        <select id="pType"><option value="artigo">Artigo</option><option value="noticia">Notícia</option><option value="actualizacao">Actualização</option></select></div>
+      <div><label for="pStatus">Estado</label>
+        <select id="pStatus"><option value="rascunho">Rascunho (não aparece no site)</option><option value="publicado">Publicado</option></select></div>
+    </div>
+    <div class="aibox">
+      <label for="aiTopic">Gerar texto com IA (opcional)</label>
+      <input id="aiTopic" maxlength="300" placeholder="Tema. Ex.: Porque é que a facturação electrónica ajuda uma loja pequena">
+      <textarea id="aiNotes" maxlength="1500" style="min-height:60px;margin-top:.4rem" placeholder="Notas ou pontos a incluir (opcional)"></textarea>
+      <div style="display:flex;gap:.6rem;align-items:center;margin-top:.5rem"><button type="button" class="btn ghost sm" id="aiGo">Gerar com IA</button><span class="hint" id="aiMsg" style="margin:0"></span></div>
+      <div class="hint">A IA preenche título, tema, resumo e texto. Leia e corrija antes de publicar: pode errar.</div>
+    </div>
+    <label for="pTitle">Título</label><input id="pTitle" required maxlength="140">
+    <label for="pCat">Tema</label>
+    <input id="pCat" list="cats" maxlength="40" placeholder="Software, Websites, Segurança, Negócios…">
+    <datalist id="cats"><option>Software</option><option>Websites</option><option>Segurança</option><option>Negócios</option></datalist>
+    <label for="pImg">Imagem de capa (opcional) — cole o link da imagem</label>
+    <input id="pImg" type="url" inputmode="url" maxlength="500" placeholder="https://…/imagem.jpg" autocomplete="off">
+    <div id="imgBox" class="hidden" style="margin-top:.6rem"><img id="imgPrev" alt="Pré-visualização da imagem de capa" referrerpolicy="no-referrer" style="max-width:100%;max-height:180px;border-radius:6px;border:1px solid var(--line);display:block"><div class="err" id="imgErr" role="alert"></div></div>
+    <div class="hint">O link tem de começar por https:// e abrir directamente a imagem.</div>
+    <label for="pSum">Resumo (uma ou duas frases)</label><textarea id="pSum" maxlength="400" style="min-height:70px"></textarea>
+    <label for="pBody">Texto</label><textarea id="pBody" style="min-height:220px"></textarea>
+    <div class="hint">Separe os parágrafos com uma linha em branco.</div>
+    <div class="err" id="postErr" role="alert"></div>
+    <div class="foot"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Guardar</button></div>
+  </form>
+</dialog>
+
+<dialog id="quoteDlg">
+  <div id="qBody"></div>
+  <div class="grid2" style="margin-top:1rem">
+    <div><label for="qStatus">Estado</label>
+      <select id="qStatus"><option value="novo">Novo</option><option value="contactado">Contactado</option><option value="concluido">Concluído</option></select></div>
+  </div>
+  <div class="err" id="qErr" role="alert"></div>
+  <div class="foot"><button type="button" class="btn danger" id="qDel">Apagar</button><button type="button" class="btn ghost" data-close>Fechar</button><button type="button" class="btn" id="qSave">Guardar estado</button></div>
+</dialog>
+
+<dialog id="svcDlg">
+  <form id="svcForm">
+    <h3 id="svcTitleH">Novo serviço</h3>
+    <label for="sName">Nome do serviço</label><input id="sName" required maxlength="80">
+    <label for="sDesc">Descrição</label><textarea id="sDesc" maxlength="600" style="min-height:80px"></textarea>
+    <div class="grid2">
+      <div><label for="sPrice">Preço (Kz)</label><input id="sPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="Vazio = sob consulta"></div>
+      <div><label for="sNote">Tipo de preço</label>
+        <select id="sNote"><option value="">Preço fixo</option><option>a partir de</option><option>por mês</option><option>por ano</option><option>por projecto</option><option>por hora</option></select></div>
+    </div>
+    <div class="grid2">
+      <div><label for="sOrder">Ordem na lista</label><input id="sOrder" type="number" step="1" value="0"></div>
+      <div><label style="margin-top:2rem;display:flex;gap:.6rem;align-items:center;color:var(--text)"><input id="sActive" type="checkbox" checked> Visível no site</label></div>
+    </div>
+    <div class="err" id="svcErr" role="alert"></div>
+    <div class="foot"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Guardar</button></div>
+  </form>
+</dialog>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

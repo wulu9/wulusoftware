@@ -1,0 +1,83 @@
+/* POLIMENTO: estados de carregamento, formulário, WhatsApp, cartões e leitura. Carregado depois dos outros CSS. */
+
+/* acessibilidade */
+.skip{position:fixed;left:1rem;top:-4rem;z-index:var(--z-skip);background:var(--signal);color:#01162D;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;padding:.8rem 1.2rem;transition:top .25s}
+.skip:focus{top:1rem}
+main:focus{outline:none}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* botões com carregamento */
+.btn:disabled,.news-form button:disabled{cursor:progress;opacity:.85}
+.btn.loading::after{content:"";width:.95em;height:.95em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:wspin .7s linear infinite;flex-shrink:0}
+@keyframes wspin{to{transform:rotate(360deg)}}
+
+/* formulário de orçamento */
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{box-shadow:0 0 0 3px rgba(236,182,55,.16)}
+.form-status.wait,.form-status.bad{display:block}
+.form-status.wait{color:var(--steel);border-color:var(--line-dark)}
+.form-status.bad{color:#ff9b9b;border-color:rgba(255,133,133,.5);background:rgba(255,80,80,.07)}
+.form-status.ok{padding:1.3rem 1.4rem;font-size:.82rem}
+
+/* botão flutuante de WhatsApp */
+.wa-fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:var(--z-floating);display:flex;align-items:center;gap:.55rem;background:#25D366;color:#073B1E;font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.8rem 1.05rem;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .3s var(--ease),box-shadow .3s}
+.wa-fab svg{width:22px;height:22px}
+.wa-fab:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+@media (max-width:640px){.wa-fab{padding:.85rem}.wa-fab span{display:none}}
+
+/* preços */
+.price-card{position:relative;transition:background .3s,transform .3s var(--ease)}
+.price-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.price-card:hover{background:var(--graphite)}
+.price-card:hover::before{transform:scaleX(1)}
+.price-val{font-size:1.65rem;line-height:1.2}
+.price-card.skel{min-height:190px;gap:1rem}
+.price-card.skel span{display:block;height:14px;border-radius:3px;background:linear-gradient(90deg,var(--graphite) 25%,var(--deep-blue) 50%,var(--graphite) 75%);background-size:200% 100%;animation:wshim 1.3s infinite}
+.price-card.skel span:nth-child(1){width:55%;height:18px}.price-card.skel span:nth-child(3){width:35%;height:22px;margin-top:auto}
+@keyframes wshim{to{background-position:-200% 0}}
+
+/* notícias */
+.post{transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.post:hover{border-color:var(--signal);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.post .more::after{content:"→";margin-left:.5rem;transition:transform .3s var(--ease)}
+.post .more:hover::after{transform:translateX(4px)}
+.post .cover{transition:filter .4s}
+.post:hover .cover{filter:brightness(1.08)}
+
+/* leitura de artigo */
+.art .txt p{line-height:1.85;color:var(--studio);opacity:.94}
+.art h1{text-wrap:balance}
+.art .cta{border-left:3px solid var(--signal)}
+.art-load{color:var(--steel);font-family:var(--font-mono);font-size:.85rem;animation:wpulse 1.4s ease-in-out infinite}
+@keyframes wpulse{50%{opacity:.45}}
+
+@media (prefers-reduced-motion:reduce){
+  .btn.loading::after,.price-card.skel span,.art-load{animation:none}
+  .post:hover,.wa-fab:hover{transform:none}
+}
+
+/* laptop 3D no hero (canvas transparente, Three.js) */
+@media (min-width:1081px){.hero-inner{grid-template-columns:.9fr 1.1fr;gap:1.5rem}}
+.nb-stage{position:relative;width:100%;max-width:780px;margin-left:auto;aspect-ratio:1188/852}
+.nb-canvas,.nb-poster{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
+.nb-poster{opacity:0}
+.nb-fallback .nb-poster,.nb-poster.on{opacity:1}
+.nb-fallback .nb-canvas{display:none}
+.nb-site{position:absolute;display:none;border:0;background:#0b0f1c;border-radius:4px;pointer-events:none;z-index:2}
+.nb-glow{position:absolute;left:6%;top:4%;width:88%;height:80%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(40,120,255,.30),rgba(40,120,255,.09) 45%,transparent 70%);filter:blur(22px);opacity:0;transition:opacity 1.6s ease}
+.nb-open .nb-glow{opacity:1}
+@media (max-width:900px){.nb-stage{max-width:540px;margin:0 auto}}
+
+/* ===== Reestruturação: contacto no nav, CTA de notícias, menu móvel ===== */
+.nav-contact{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);transition:color var(--dur-base)}
+.nav-contact:hover{color:var(--studio)}
+.news-cta{display:flex;justify-content:flex-start}
+.news-btn{display:inline-flex;align-items:center;background:var(--ink);border:1px solid var(--ink);color:#fff;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:1rem 1.8rem;transition:background var(--dur-base)}
+.news-btn:hover{background:var(--graphite)}
+@media (min-width:1081px){.news-cta{justify-content:flex-end}}
+.mobile-menu:not(.open){visibility:hidden;transition:opacity var(--dur-slow),visibility 0s var(--dur-slow)}
+.f-col address span{color:var(--steel)}
+
+/* Hero: título com no máximo 3 linhas no desktop */
+.hero h1{font-size:clamp(2.1rem,3.3vw,3.2rem);line-height:1.08;text-wrap:balance}
+@media (max-width:1080px){.hero h1{font-size:clamp(2.1rem,7vw,3rem)}}
+@media (min-width:1081px){.hero-inner{grid-template-columns:1.1fr .9fr;gap:2rem}}
